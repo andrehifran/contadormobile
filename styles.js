@@ -48,9 +48,9 @@ export const styles = StyleSheet.create({
   input: {
     width: "100%",
     borderWidth: 1,
-    borderRadius: 12,
-    padding: 13,
-    fontSize: 14,
+    borderRadius: 25,
+    padding: 20,
+    fontSize: 25,
   },
 
   // SAUDAÇÃO

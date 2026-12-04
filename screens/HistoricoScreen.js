@@ -17,6 +17,7 @@ import { colors } from "../colors";
 
 // IMPORTANDO O COMPONENTE REUTILIZÁVEL
 import RegistroCard from "../components/RegistroCard";
+import { useAppContext } from "../contexts/AppContext";
 
 // IMPORTANDO AS FUNÇÕES DO BANCO
 import {
@@ -28,6 +29,7 @@ import {
 export default function HistoricoScreen({ navigation }) {
   // CONECTAR AO SQLITE
   const db = useSQLiteContext();
+  const { tema, temaAtual } = useAppContext();
 
   // ESTADOS
   const [historico, setHistorico] = useState([]);
@@ -155,7 +157,7 @@ export default function HistoricoScreen({ navigation }) {
     <View
       style={{
         flex: 1,
-        backgroundColor: colors.light.background,
+        backgroundColor: tema.background,
         padding: 16,
       }}
     >
@@ -163,7 +165,7 @@ export default function HistoricoScreen({ navigation }) {
         style={{
           fontSize: 23,
           fontWeight: "bold",
-          color: colors.light.text,
+          color: tema.text,
           marginBottom: 15,
           textAlign: "center",
         }}

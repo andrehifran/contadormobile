@@ -13,6 +13,7 @@ import HomeScreen from "./screens/HomeScreen";
 import ResumoScreen from "./screens/ResumoScreen";
 import HistoricoScreen from "./screens/HistoricoScreen";
 import EditarRegistroScreen from "./screens/EditarRegistroScreen";
+import { AppProvider } from "./contexts/AppContext";
 // CONFIGURAÇÃO DO SQLITE PARA WEB
 // Executa antes de abrir o banco no navegador.
 if (process.env.EXPO_OS === "web") {
@@ -31,62 +32,64 @@ export default function App() {
         console.error("ERRO AO INICIALIZAR SQLITE:", erro);
       }}
     >
-      <NavigationContainer>
-        <Stack.Navigator
-          initialRouteName="Inicio"
-          screenOptions={{
-            headerStyle: {
-              backgroundColor: "#2563EB",
-            },
+      <AppProvider>
+        <NavigationContainer>
+          <Stack.Navigator
+            initialRouteName="Inicio"
+            screenOptions={{
+              headerStyle: {
+                backgroundColor: "#2563EB",
+              },
 
-            headerTintColor: "#FFFFFF",
+              headerTintColor: "#FFFFFF",
 
-            headerTitleStyle: {
-              fontWeight: "bold",
-            },
-          }}
-        >
-          {/* TELA INICIAL */}
-
-          <Stack.Screen
-            name="Inicio"
-            component={HomeScreen}
-            options={{
-              title: "Meu Contador de Metas",
+              headerTitleStyle: {
+                fontWeight: "bold",
+              },
             }}
-          />
+          >
+            {/* TELA INICIAL */}
 
-          {/* TELA DE RESUMO */}
+            <Stack.Screen
+              name="Inicio"
+              component={HomeScreen}
+              options={{
+                title: "Meu Contador de Metas",
+              }}
+            />
 
-          <Stack.Screen
-            name="Resumo"
-            component={ResumoScreen}
-            options={{
-              title: "Resumo da Meta",
-            }}
-          />
+            {/* TELA DE RESUMO */}
 
-          {/* TELA DE HISTÓRICO */}
+            <Stack.Screen
+              name="Resumo"
+              component={ResumoScreen}
+              options={{
+                title: "Resumo da Meta",
+              }}
+            />
 
-          <Stack.Screen
-            name="Historico"
-            component={HistoricoScreen}
-            options={{
-              title: "Histórico de Metas",
-            }}
-          />
+            {/* TELA DE HISTÓRICO */}
 
-          {/* TELA DE EDITAR */}
+            <Stack.Screen
+              name="Historico"
+              component={HistoricoScreen}
+              options={{
+                title: "Histórico de Metas",
+              }}
+            />
 
-          <Stack.Screen
-            name="EditarRegistro"
-            component={EditarRegistroScreen}
-            options={{
-              title: "Editar Registro",
-            }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
+            {/* TELA DE EDITAR */}
+
+            <Stack.Screen
+              name="EditarRegistro"
+              component={EditarRegistroScreen}
+              options={{
+                title: "Editar Registro",
+              }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </AppProvider>
     </SQLiteProvider>
   );
 }
